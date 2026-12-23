@@ -1,18 +1,3 @@
-SHOW DATABASES;
-create database BankingDB;
-use BankingDB;
-
-
-CREATE TABLE Customers (
-    CustomerID INT PRIMARY KEY,
-    FirstName VARCHAR(50),
-    LastName VARCHAR(50),
-    Email VARCHAR(100),
-    Phone VARCHAR(15),
-    AccountCreationDate DATE
-); 
-drop table Customers;
-select * from Customers;
 show databases;
 create database bankingdb;
 use bankingdb;
@@ -104,18 +89,19 @@ alter table accounts add constraint foreign key (branchid) references branches(b
 
 alter table branches add primary key (branchid);
 
-
+alter table branches modify branchid int primary key;
 
 describe branches;
 
 select *from transactions;
 
-alter table transactions add AccountID int primary key;
+alter table transactions add accountid int primary key;
 
 alter table transactions drop column accountid;
 
 alter table transactions add constraint foreign key(accountid) references accounts(accountid);
 
+describe transactions;
 describe accounts ;
 
 alter table accounts modify accountid int primary key;
